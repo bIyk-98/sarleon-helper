@@ -1,0 +1,610 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Создание персонажа | Сарлеон</title>
+    <!-- Шрифты и стили -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a1a;
+            font-family: 'Open Sans', sans-serif;
+            color: #e6e2d9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(20, 18, 16, 0.85);
+            border-radius: 32px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.5), 0 0 0 1px rgba(210, 180, 140, 0.2);
+            backdrop-filter: blur(2px);
+            overflow: hidden;
+            padding: 20px 25px 35px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f7e5b5, #c9a87b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .sub {
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+            color: #b8a88c;
+            border-bottom: 1px solid #3a2e24;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 8px;
+        }
+
+        /* сетка */
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: #2a241e;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+            border: 1px solid #4a3e32;
+        }
+        .col {
+            flex: 1 1 300px;
+        }
+        .full-col {
+            flex: 1 1 100%;
+        }
+
+        /* формы */
+        label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: #ddc7a2;
+            font-weight: 600;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: #1f1b17;
+            border: 1px solid #5c4b36;
+            border-radius: 20px;
+            color: #f0ead8;
+            font-family: 'Open Sans', monospace;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #dbb46a;
+            box-shadow: 0 0 5px #dbb46a66;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px,1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .stat-item {
+            background: #1e1915;
+            border-radius: 20px;
+            text-align: center;
+            padding: 8px;
+            border-bottom: 2px solid #c9aa6f;
+        }
+        .stat-name {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Cinzel', monospace;
+            color: #f3cf7a;
+        }
+        button {
+            background: #4a3727;
+            border: none;
+            color: #ffefcf;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Cinzel', sans-serif;
+        }
+        button:hover {
+            background: #6f4e2e;
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .btn-icon {
+            margin-right: 8px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .badge {
+            background: #3b2c1e;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .abilities-list {
+            min-height: 80px;
+        }
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #7f6b54;
+        }
+        hr {
+            border-color: #4f3f2c;
+            margin: 20px 0;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 15px;
+            }
+            .stat-value {
+                font-size: 1.4rem;
+            }
+        }
+        .save-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1><i class="fas fa-dragon"></i> Создание героя <i class="fas fa-crown"></i></h1>
+    <div style="text-align: center;"><span class="sub">Сарлеон — мир легенд и крови</span></div>
+
+    <!-- Основная информация -->
+    <div class="flex-row">
+        <div class="col card">
+            <label><i class="fas fa-user"></i> Имя персонажа</label>
+            <input type="text" id="charName" placeholder="Например: Эддар Нордлинг" value="Аэрин">
+            <label style="margin-top: 15px;"><i class="fas fa-tag"></i> Возраст</label>
+            <input type="text" id="charAge" placeholder="Возраст" value="24 года">
+            <label style="margin-top: 15px;"><i class="fas fa-eye"></i> Внешность / черты</label>
+            <textarea id="appearance" rows="2" placeholder="Короткое описание (рост, цвет глаз, особые приметы)"></textarea>
+        </div>
+        <div class="col card">
+            <label><i class="fas fa-fist-raised"></i> Раса</label>
+            <select id="raceSelect">
+                <option value="human">Человек (Ку'угаанец, Нордлинг и др.)</option>
+                <option value="elf">Эльф (Горный / Лесной)</option>
+                <option value="dwarf">Гном</option>
+                <option value="felinid">Филинид</option>
+                <option value="lizardman">Людоящер</option>
+                <option value="deepelf">Глубинный эльф</option>
+            </select>
+            <label style="margin-top: 15px;"><i class="fas fa-shield-alt"></i> Подраса / Клан</label>
+            <select id="subRaceSelect">
+                <option value="human_ku">Ку'угаанец (+Сила/Интеллект)</option>
+                <option value="human_nord">Нордлинг (+Сила/Выносливость)</option>
+                <option value="human_saar">Саарнит (+Интеллект/Харизма)</option>
+            </select>
+            <label style="margin-top: 15px;"><i class="fas fa-skull-crossbones"></i> Класс</label>
+            <select id="classSelect">
+                <option value="warrior">Воин (Воинская Дисциплина)</option>
+                <option value="paladin">Паладин (Кодекс Паладина)</option>
+                <option value="cleric">Клирик (Чудеса)</option>
+                <option value="ranger">Стрелок (Стрелковая Дисциплина)</option>
+                <option value="bard">Бард (Песни Барда)</option>
+                <option value="warlord">Полководец (Тактические Маневры)</option>
+                <option value="biomancer">Биомант (Болезни / чума)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Характеристики (очки) -->
+    <div class="card">
+        <h3><i class="fas fa-chart-line"></i> Характеристики (метод 27 очков, старт 8)</h3>
+        <div class="stat-grid" id="statsGrid">
+            <!-- Сила, Ловкость, Выносливость, Интеллект, Вера, Харизма, Удача -->
+        </div>
+        <div id="statPointsRemaining" style="text-align: right; font-weight: bold; margin-top: 5px;">Осталось очков: 27</div>
+    </div>
+
+    <!-- Умения и расовые/классовые особенности -->
+    <div class="flex-row">
+        <div class="col card">
+            <h3><i class="fas fa-scroll"></i> Расовые способности</h3>
+            <div id="racialTraits" class="abilities-list">Выберите расу</div>
+        </div>
+        <div class="col card">
+            <h3><i class="fas fa-sword"></i> Классовые навыки (активные/пассивные)</h3>
+            <div id="classAbilities" class="abilities-list">Выберите класс</div>
+        </div>
+    </div>
+
+    <!-- Инвентарь и заметки (кратко) -->
+    <div class="card">
+        <h3><i class="fas fa-khanda"></i> Снаряжение и заметки</h3>
+        <textarea id="inventory" rows="3" placeholder="Оружие, броня, артефакты, магические предметы..."></textarea>
+        <label style="margin-top: 10px;">История персонажа / заметки</label>
+        <textarea id="backstory" rows="2" placeholder="Краткая предыстория, мотивация, союзники..."></textarea>
+    </div>
+
+    <!-- Кнопки управления -->
+    <div class="save-buttons">
+        <button id="exportBtn"><i class="fas fa-download btn-icon"></i>Экспорт JSON</button>
+        <button id="importBtn"><i class="fas fa-upload btn-icon"></i>Импорт JSON</button>
+        <button id="clearBtn"><i class="fas fa-trash-alt btn-icon"></i>Сбросить</button>
+        <button id="saveLocalBtn"><i class="fas fa-save btn-icon"></i>Сохранить (локально)</button>
+    </div>
+    <footer>© Сарлеон — создано для помощи в создании листа персонажа. Все данные хранятся в вашем браузере.</footer>
+</div>
+
+<script>
+    // ---------- Данные рас и подрас ----------
+    const racesData = {
+        human: {
+            name: "Человек",
+            subRaces: {
+                human_ku: { name: "Ку'угаанец", desc: "+1 Сила, +1 Интеллект, Имперская муштра", traits: ["Имперская муштра (преимущество на проверки дисциплины)"] },
+                human_nord: { name: "Нордлинг", desc: "+1 Сила, +1 Выносливость, Живчик", traits: ["Живчик (доп. клетка перемещения)"] },
+                human_saar: { name: "Саарнит", desc: "+1 Интеллект, +1 Харизма, Инженерное дело", traits: ["Инженерное дело: Ученик"] },
+                human_loel: { name: "Лоэлец", desc: "+1 Харизма, +1 Удача, Красноречивый", traits: ["Красноречивый"] },
+                human_ith: { name: "Итхериец", desc: "+1 Сила, +1 Ловкость, Умелый", traits: ["Умелый (переброс)"] }
+            }
+        },
+        elf: {
+            name: "Эльф",
+            subRaces: {
+                elf_mountain: { name: "Горный эльф", desc: "+2 Интеллект, Чувство магии, Ночное зрение", traits: ["Чувство Магии", "Ночное Зрение"] },
+                elf_wood: { name: "Лесной эльф", desc: "+2 Ловкость, Язык животных, Следопыт", traits: ["Язык Животных", "Следопыт"] },
+                elf_high: { name: "Эльфхеймец", desc: "+2 Сила, Чувство магии", traits: ["Магический запрет", "Чувство Магии"] }
+            }
+        },
+        dwarf: {
+            name: "Гном",
+            subRaces: {
+                dwarf_powder: { name: "Пороховые Бочонки", desc: "+1 Интеллект, +1 Ловкость, Маленькая Мишень", traits: ["Маленькая Мишень", "Алхимия: Ученик"] },
+                dwarf_steel: { name: "Железные Шестерни", desc: "+1 Интеллект, +1 Вера, Инженер", traits: ["Инженерное Дело: Ученик"] },
+                dwarf_sky: { name: "Повелители Небес", desc: "+1 Харизма, +1 Интеллект, Красноречие", traits: ["Красноречивый"] }
+            }
+        },
+        felinid: {
+            name: "Филинид",
+            subRaces: {
+                felinid_warrior: { name: "Каста Воинов", desc: "+1 Сила, +1 Выносливость, Чем больше шкаф...", traits: ["Маленькая Мишень", "Чем больше шкаф..."] },
+                felinid_trader: { name: "Каста Торговцев", desc: "+1 Харизма, +1 Выносливость, Красноречивый", traits: ["Красноречивый", "Маленькая Мишень"] },
+                felinid_moon: { name: "Лунная Лапа", desc: "+1 Ловкость, +1 Удача, Мягкие лапы", traits: ["Мягкие Лапы", "Маленькая Мишень"] },
+                felinid_magic: { name: "Каста Магии", desc: "+1 Интеллект, +1 Харизма, Чувство магии", traits: ["Чувство Магии", "Маленькая Мишень"] },
+                felinid_road: { name: "Каста Дороги", desc: "+1 Выносливость, +1 Вера, +1 доп очко", traits: ["Маленькая Мишень", "Выносливость пути"] }
+            }
+        },
+        lizardman: {
+            name: "Людоящер",
+            subRaces: {
+                lizard_gold: { name: "Златокровные", desc: "+1 Сила, +1 Харизма, Истинный облик", traits: ["Наследие Дракона (стихия)", "Истинный облик 1/день"] },
+                lizard_light: { name: "Светлокровные", desc: "+1 Вера, +1 Интеллект, Жрец Чешуйчатой Матери", traits: ["Наследие Дракона", "Ритуалы"] },
+                lizard_dark: { name: "Темнокровные", desc: "+1 Выносливость, +1 Сила, Боевая ярость", traits: ["Наследие Дракона", "Ярость"] }
+            }
+        },
+        deepelf: {
+            name: "Глубинный эльф",
+            subRaces: {
+                deep_cantor: { name: "Дом Кантор", desc: "+1 Интеллект, +1 Харизма, Чувство Немезиды", traits: ["Чувство Немезиды", "Ночное зрение"] },
+                deep_nekari: { name: "Дом Некар", desc: "+2 Интеллект, Чувство магии", traits: ["Чувство Магии", "Магическая интуиция"] },
+                deep_nihil: { name: "Дом Нихил", desc: "+2 Вера, Чувство жизни", traits: ["Ночное зрение", "Чувство Жизни"] },
+                deep_noktil: { name: "Дом Ноктил", desc: "+2 Сила, Ужасающий вид", traits: ["Ужасающий Вид", "Ночное зрение"] }
+            }
+        }
+    };
+
+    // Данные классов — базовые способности (краткое описание)
+    const classData = {
+        warrior: { name: "Воин", desc: "Сокрушительный удар, Щитолом, Ярость, Второе дыхание. Пассивки: Не чувствуя боли, Оценка угроз." },
+        paladin: { name: "Паладин", desc: "Удар веры, Божественный щит, Исцеление, Клятвы. Пассив: Сила веры, Свет жизни." },
+        cleric: { name: "Клирик", desc: "Чудеса: Лечение, Карающий свет, Благословение. Пассив: Путь праведника." },
+        ranger: { name: "Стрелок", desc: "Прицельный выстрел, Быстрая перезарядка, Снайперская позиция. Пассив: Мертвый глаз." },
+        bard: { name: "Бард", desc: "Песни вдохновения, Высмеивание, Остроумие. Пассив: Харизма, Вздорный нрав." },
+        warlord: { name: "Полководец", desc: "Тактические маневры: Приказы, Порыв к действию, Знамя победы. Пассив: Голос командования." },
+        biomancer: { name: "Биомант", desc: "Насылает болезни: Чума, Лепра. Заражение, Контаминация. Пассив: Устойчивый организм." }
+    };
+
+    // Характеристики
+    const stats = ["Сила", "Ловкость", "Выносливость", "Интеллект", "Вера", "Харизма", "Удача"];
+    let currentStats = {
+        Сила: 8, Ловкость: 8, Выносливость: 8, Интеллект: 8, Вера: 8, Харизма: 8, Удача: 8
+    };
+    let pointsLeft = 27; // 27 очков для покупки
+
+    // DOM элементы
+    const raceSelect = document.getElementById('raceSelect');
+    const subRaceSelect = document.getElementById('subRaceSelect');
+    const classSelect = document.getElementById('classSelect');
+    const racialTraitsDiv = document.getElementById('racialTraits');
+    const classAbilitiesDiv = document.getElementById('classAbilities');
+    const statsGrid = document.getElementById('statsGrid');
+    const pointsSpan = document.getElementById('statPointsRemaining');
+
+    function renderStats() {
+        statsGrid.innerHTML = '';
+        for (let stat of stats) {
+            const div = document.createElement('div');
+            div.className = 'stat-item';
+            div.innerHTML = `
+                <div class="stat-name">${stat}</div>
+                <div class="stat-value" id="stat_${stat}">${currentStats[stat]}</div>
+                <div style="margin-top: 8px;">
+                    <button class="stat-down" data-stat="${stat}" style="padding: 4px 12px;">-</button>
+                    <button class="stat-up" data-stat="${stat}" style="padding: 4px 12px;">+</button>
+                </div>
+            `;
+            statsGrid.appendChild(div);
+        }
+        pointsSpan.innerText = `Осталось очков: ${pointsLeft}`;
+        // вешаем события
+        document.querySelectorAll('.stat-up').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const statName = btn.getAttribute('data-stat');
+                changeStat(statName, 1);
+            });
+        });
+        document.querySelectorAll('.stat-down').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const statName = btn.getAttribute('data-stat');
+                changeStat(statName, -1);
+            });
+        });
+    }
+
+    function changeStat(statName, delta) {
+        let old = currentStats[statName];
+        let newVal = old + delta;
+        if (newVal < 8) return;
+        if (newVal > 20) return;
+        let costIncrease = 0;
+        // стоимость по правилам: от 8 до 13 стоит 1 очко за пункт, 14-16 по 2, 17-18 по 3 и тд упрощённо
+        let oldCost = getStatCost(old);
+        let newCost = getStatCost(newVal);
+        let diff = newCost - oldCost;
+        if (diff > pointsLeft && delta > 0) return;
+        if (diff < 0 && pointsLeft - diff > 100) {} // можно понижать свободно
+        currentStats[statName] = newVal;
+        pointsLeft -= diff;
+        if (pointsLeft < 0) pointsLeft = 0;
+        // перерисовка
+        const span = document.getElementById(`stat_${statName}`);
+        if (span) span.innerText = newVal;
+        pointsSpan.innerText = `Осталось очков: ${pointsLeft}`;
+        // обновляем отображение у кнопок (без пересоздания всей сетки, но проще перерисовать? нет, уже поменяли значение)
+        // корректно
+    }
+
+    function getStatCost(val) {
+        if (val <= 13) return val - 8;
+        if (val === 14) return 6;
+        if (val === 15) return 8;
+        if (val === 16) return 10;
+        if (val === 17) return 13;
+        if (val === 18) return 16;
+        if (val === 19) return 20;
+        if (val === 20) return 24;
+        return 0;
+    }
+
+    function updateRacialTraits() {
+        let raceKey = raceSelect.value;
+        let subKey = subRaceSelect.value;
+        let race = racesData[raceKey];
+        if (!race) {
+            racialTraitsDiv.innerHTML = "<em>Нет данных</em>";
+            return;
+        }
+        let sub = race.subRaces[subKey];
+        if (!sub) {
+            racialTraitsDiv.innerHTML = `<strong>${race.name}</strong><br>Базовые черты: стойкость, темновидение (возможно)`;
+            return;
+        }
+        let html = `<strong>${sub.name}</strong><br>${sub.desc}<br><strong>Особенности:</strong><br>`;
+        sub.traits.forEach(t => { html += `<span class="badge"><i class="fas fa-paw"></i> ${t}</span>`; });
+        racialTraitsDiv.innerHTML = html;
+        // Дополнительно: подстройка характеристик от расы? Мы не меняем статы автоматически, но в идеале пользователь сам распределит.
+        // Можем вывести рекомендацию.
+    }
+
+    function updateClassAbilities() {
+        let classKey = classSelect.value;
+        let cls = classData[classKey];
+        if (cls) {
+            classAbilitiesDiv.innerHTML = `<strong>${cls.name}</strong><br>${cls.desc}<br><i class="fas fa-magic"></i> Уникальные активные навыки и пассивки из соответствующей дисциплины.`;
+        } else {
+            classAbilitiesDiv.innerHTML = "Выберите класс для отображения базовых навыков.";
+        }
+    }
+
+    function rebuildSubraceOptions() {
+        let race = raceSelect.value;
+        let subRaces = racesData[race]?.subRaces || {};
+        subRaceSelect.innerHTML = '';
+        for (let [key, val] of Object.entries(subRaces)) {
+            let opt = document.createElement('option');
+            opt.value = key;
+            opt.innerText = `${val.name} (${val.desc.slice(0, 50)})`;
+            subRaceSelect.appendChild(opt);
+        }
+        if (Object.keys(subRaces).length === 0) {
+            let opt = document.createElement('option');
+            opt.value = 'default';
+            opt.innerText = 'Стандартный представитель';
+            subRaceSelect.appendChild(opt);
+        }
+        updateRacialTraits();
+    }
+
+    // Функции экспорта / импорта
+    function getCharacterData() {
+        return {
+            name: document.getElementById('charName').value,
+            age: document.getElementById('charAge').value,
+            appearance: document.getElementById('appearance').value,
+            race: raceSelect.value,
+            subRace: subRaceSelect.value,
+            className: classSelect.value,
+            stats: currentStats,
+            inventory: document.getElementById('inventory').value,
+            backstory: document.getElementById('backstory').value,
+            pointsLeft: pointsLeft
+        };
+    }
+
+    function loadCharacterData(data) {
+        document.getElementById('charName').value = data.name || '';
+        document.getElementById('charAge').value = data.age || '';
+        document.getElementById('appearance').value = data.appearance || '';
+        raceSelect.value = data.race || 'human';
+        rebuildSubraceOptions();
+        subRaceSelect.value = data.subRace || 'human_ku';
+        classSelect.value = data.className || 'warrior';
+        if (data.stats) {
+            for (let s of stats) {
+                if (data.stats[s]) currentStats[s] = data.stats[s];
+                else currentStats[s] = 8;
+            }
+            pointsLeft = data.pointsLeft !== undefined ? data.pointsLeft : 27;
+        } else {
+            for (let s of stats) currentStats[s] = 8;
+            pointsLeft = 27;
+        }
+        document.getElementById('inventory').value = data.inventory || '';
+        document.getElementById('backstory').value = data.backstory || '';
+        renderStats();
+        updateRacialTraits();
+        updateClassAbilities();
+    }
+
+    // события
+    raceSelect.addEventListener('change', () => {
+        rebuildSubraceOptions();
+    });
+    subRaceSelect.addEventListener('change', () => {
+        updateRacialTraits();
+    });
+    classSelect.addEventListener('change', () => {
+        updateClassAbilities();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+        let data = getCharacterData();
+        const jsonStr = JSON.stringify(data, null, 2);
+        const blob = new Blob([jsonStr], {type: 'application/json'});
+        const a = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = `sarleon_${data.name || 'character'}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+    document.getElementById('importBtn').addEventListener('click', () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'application/json';
+        input.onchange = e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    loadCharacterData(imported);
+                } catch(e) { alert('Ошибка парсинга JSON'); }
+            };
+            reader.readAsText(file);
+        };
+        input.click();
+    });
+    document.getElementById('clearBtn').addEventListener('click', () => {
+        if (confirm('Сбросить все данные в начальное состояние?')) {
+            document.getElementById('charName').value = 'Новый герой';
+            document.getElementById('charAge').value = '';
+            document.getElementById('appearance').value = '';
+            raceSelect.value = 'human';
+            rebuildSubraceOptions();
+            subRaceSelect.value = 'human_ku';
+            classSelect.value = 'warrior';
+            for (let s of stats) currentStats[s] = 8;
+            pointsLeft = 27;
+            renderStats();
+            updateRacialTraits();
+            updateClassAbilities();
+            document.getElementById('inventory').value = '';
+            document.getElementById('backstory').value = '';
+        }
+    });
+    document.getElementById('saveLocalBtn').addEventListener('click', () => {
+        const saveData = getCharacterData();
+        localStorage.setItem('sarleon_character', JSON.stringify(saveData));
+        alert('Персонаж сохранён в браузере!');
+    });
+    // auto load из localStorage при старте
+    (function loadFromLocal() {
+        const saved = localStorage.getItem('sarleon_character');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                loadCharacterData(data);
+            } catch(e) { console.warn(e);}
+        } else {
+            // инициализация стандартных значений
+            rebuildSubraceOptions();
+            updateClassAbilities();
+            renderStats();
+            updateRacialTraits();
+        }
+    })();
+
+    // подписка на изменение подрас/расы после загрузки
+    window.addEventListener('load', () => {
+        // дополнительно обновить, чтобы traits отобразились
+        updateRacialTraits();
+    });
+</script>
+</body>
+</html>
+```
